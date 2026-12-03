@@ -53,6 +53,7 @@ const PlantForm = () => {
           price: apiResponse.data.price,
           description: apiResponse.data.description,
           image: apiResponse.data.image,
+          favourite: apiResponse.data.favourite,
         });
       } else {
         toast.error("Api Calling Failed");
