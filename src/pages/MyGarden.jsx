@@ -66,7 +66,7 @@ const MyGarden = () => {
 
   const getData = async () => {
     try {
-      let apiResponse = await axios.get("http://localhost:3000/plants");
+      let apiResponse = await axios.get("https://greenspace-backend-9irj.onrender.com/plants");
       if (apiResponse.status === 200) {
         setPlantData(apiResponse.data);
       } else {

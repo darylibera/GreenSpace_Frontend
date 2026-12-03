@@ -18,7 +18,7 @@ const DeletePlant = ({ plantData, styles, getData,buttonText }) => {
 
   const onDeleteClick=async()=>{
     try {
-      let apiResponse = await axios.delete(`http://localhost:3000/plants/${plantData.id}`)
+      let apiResponse = await axios.delete(`https://greenspace-backend-9irj.onrender.com/plants/${plantData.id}`)
       handleClose()
       if (apiResponse.status===200) {
         toast.success("DELETED")

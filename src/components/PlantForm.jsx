@@ -37,7 +37,7 @@ const PlantForm = () => {
 
   const getData = async () => {
     try {
-      let apiResponse = await axios.get(`http://localhost:3000/plants/${id}`);
+      let apiResponse = await axios.get(`https://greenspace-backend-9irj.onrender.com/plants/${id}`);
       if (apiResponse.status === 200) {
         console.log(apiResponse.data);
         setNewPlant({
@@ -70,7 +70,7 @@ const PlantForm = () => {
         toast.warning("Fill All Fields");
       } else {
         let apiResponse = await axios.put(
-          `http://localhost:3000/plants/${id}`,
+          `https://greenspace-backend-9irj.onrender.com/plants/${id}`,
           newPlant,
         );
         if (apiResponse.status === 200) {
@@ -97,7 +97,7 @@ const PlantForm = () => {
         toast.warning("fill All Fields");
       } else {
         let apiResponse = await axios.post(
-          "http://localhost:3000/plants",
+          "https://greenspace-backend-9irj.onrender.com/plants",
           newPlant,
         );
         if (apiResponse.status === 201) {
