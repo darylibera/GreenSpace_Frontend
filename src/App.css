@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+.navLink {
+  @apply px-2 py-2 rounded-full text-xs sm:text-sm    flex items-center justify-between gap-1 tracking-wide font-extrabold  
+                           border-t border-t-transparent
+                           hover:bg-white
+                           transition-all duration-300 ease-out;
+}
+.navLink.active{
+ @apply bg-linear-to-r from-[#1ca700] to-[#0c3b00] 
+                           text-white 
+                           border-t-white/50 
+                           shadow-[0_8px_24px_rgba(41,243,1,0.3)] 
+                           inset-shadow-[0_1px_1px_rgba(255,255,255,0.4)] 
+}
+
+.aboutCard {
+  @apply relative overflow-hidden bg-linear-to-b from-emerald-950/90 via-green-950/95 to-black/95  border border-[rgb(60,80,24)] rounded-4xl p-8 text-center shadow-[0_5px_20px_rgba(0,0,0,0.5)] flex flex-col items-center gap-4 hover:-translate-y-2 hover:border-[gold]/60 hover:shadow-[0_20px_50px_rgba(255,217,0,0.15)] transition-all duration-500;
+}
+
+.cardIcon {
+  @apply w-16 aspect-square rounded-full bg-linear-to-tr from-[gold]/20 via-emerald-950 to-[gold]/30 border border-[gold]/40 flex items-center justify-center text-[#ffd900] text-2xl shadow-[0_0_25px_rgba(255,217,0,0.2)]  transition-all duration-500;
+}
+.aboutCard h3 {
+  @apply font-['Cinzel_Decorative',serif] font-bold text-[#ffd900] text-2xl tracking-wide;
+}
+.aboutCard p {
+  @apply text-white/80 text-sm leading-relaxed max-w-xs;
+}
+.aboutLine {
+  @apply w-12 my-2 h-0.5 rounded-full bg-linear-to-r from-transparent via-[gold]/60 to-transparent mx-auto transition-all duration-400;
+}
+.aboutCard:hover .aboutLine {
+  @apply w-24;
+}
+
+#outerRing {
+  animation: ring infinite 2s linear;
+}
+
+#leaf {
+  transform-origin: left bottom;
+  animation: leaf 3s linear infinite;
+}
+
+.hoverButton:hover {
+  animation: strech 0.6s ease-in-out;
+}
+
+.rubberButton:hover {
+  animation: strech 0.6s ease-in-out;
+}
+.rubberButton:active {
+  scale: 0.96;
+}
+
+.buttonClickRubber {
+  animation: strech 0.6s ease-in-out;
+}
+
+.buttonClickRubber:active {
+  animation: none;
+}
+
+.aboutCardIcon {
+  animation: beat 3s ease-in-out infinite;
+}
+
+.hoverRing:hover{
+  animation: FooterIcon 1s linear  infinite;
+}
+
+.aboutCard:hover .cardIcon{
+  animation: beat 3s linear infinite;
+}
+
+@keyframes beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.09);
+  }
+}
+
+@keyframes ring {
+  0% {
+    scale: 0.94;
+  }
+  100% {
+    scale: 1.05;
+    opacity: 0;
+  }
+}
+
+@keyframes leaf {
+  0% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 20deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes strech {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.08, 0.92);
+  }
+  50% {
+    transform: scale(0.95, 1.05);
+  }
+  75% {
+    transform: scale(1.03, 0.98);
+  }
+}
+
+@keyframes FooterIcon {
+  0% {
+    scale: 1.05;
+    opacity: 100;
+  }
+  100% {
+    scale: 1.4;
+    opacity: 0;
+  }
+}
+
+
+@keyframes separate {
+  100% {
+    margin-left: -20px;
+  }
+}
+
+.animate-separate {
+  animation: separate 500ms ease-out 500ms forwards;
+}
