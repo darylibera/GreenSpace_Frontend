@@ -32,7 +32,7 @@ const PlantForm = () => {
   const [newPlant, setNewPlant] = useState({
     plantName: "",
     type: "",
-    price: 0,
+    price: "",
     description: "",
     image: "",
   });
@@ -80,7 +80,7 @@ const PlantForm = () => {
         newPlant.plantName === "" ||
         newPlant.type === "" ||
         newPlant.price === "" ||
-        newPlant.price>0 ||
+        Number(newPlant.price) <= 0 ||
         newPlant.description === "" ||
         newPlant.image === ""
       ) {
@@ -107,7 +107,7 @@ const PlantForm = () => {
         newPlant.plantName === "" ||
         newPlant.type === "" ||
         newPlant.price === "" ||
-        String(newPlant.price).startsWith(0) ||
+        Number(newPlant.price) <= 0 ||
         newPlant.description === "" ||
         newPlant.image === ""
       ) {
