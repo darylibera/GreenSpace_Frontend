@@ -266,7 +266,7 @@ const PlantForm = () => {
               fontFamily: "Comic Relief,serif",
               fontWeight: 600,
             }}
-            className="bg-linear-to-b from-yellow-500 to-yellow-950 hoverButton active:scale-[0.95]"
+            className="bg-linear-to-b from-yellow-500 to-yellow-950 buttonClickRubber"
             onClick={onEditClick}
           >
             Edit

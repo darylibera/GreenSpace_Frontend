@@ -43,7 +43,7 @@ const Navbar = () => {
       <NavLink
           to="/add"
           title="ADD"
-          className="flex items-center gap-1 p-1 me-1 sm:p-2 md:px-4 rounded-full text-xs sm:text-sm bg-linear-to-b from-black to-green-700 font-bold text-white rubberButton transition-all"
+          className="buttonClickRubber flex items-center gap-1 p-1 me-1 sm:p-2 md:px-4 rounded-full text-xs sm:text-sm bg-linear-to-b from-black to-green-700 font-bold text-white transition-all"
         >
           <GoPlus className="text-xl" />
           <span className="hidden md:inline text-sm">Add Plant</span>
