@@ -2,8 +2,8 @@ import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa";
 import PlantCard from "../components/PlantCard";
-import { Button } from "@mui/material";
-import { CiSearch } from "react-icons/ci";
+import { Box, Button, Modal, Stack, Typography } from "@mui/material";
+import { FiSearch } from "react-icons/fi";
 import { toast } from "react-toastify";
 import axios from "axios";
 import { PiPottedPlantFill } from "react-icons/pi";
@@ -16,6 +16,12 @@ const MyGarden = () => {
 
   const [typeFilter, setTypeFilter] = useState("");
 
+  const [plantTypes, setPlantTypes] = useState([]);
+
+  useEffect(() => {
+    getData(),getTypes();
+  }, []);
+
   let filterResult = plantData.filter(
     (each) =>
       each.plantName
@@ -27,46 +33,26 @@ const MyGarden = () => {
 
   const filterStyles = {
     normal: {
-      px: 2.5,
-      py: 0.9,
-      borderRadius: 10,
       bgcolor: "rgba(255, 255, 255, 0.8)",
       backdropFilter: "blur(8px)",
       color: "#003507",
       border: "1px solid rgba(255, 255, 255, 0.9)",
-      textTransform: "capitalize",
-      fontWeight: 800,
       boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)",
     },
     active: {
-      px: 2.5,
-      py: 0.9,
-      borderRadius: 10,
       bgcolor: "#003507",
       backdropFilter: "blur(8px)",
       color: "#4ade80",
       border: "1px solid #4ade80",
-      textTransform: "capitalize",
-      fontWeight: 800,
       boxShadow: "0 4px 15px rgba(74, 222, 128, 0.15)",
     },
   };
 
-  const plantTypes = [
-    { name: "all plants", text: "" },
-    { name: "indoor", text: "indoor" },
-    { name: "outdoor", text: "outdoor" },
-    { name: "succulents", text: "succulents" },
-    { name: "flowering", text: "flowering" },
-  ];
-
-  useEffect(() => {
-    getData();
-  }, []);
-
   const getData = async () => {
     try {
-      let apiResponse = await axios.get("https://greenspace-backend-9irj.onrender.com/plants");
+      let apiResponse = await axios.get(
+        "https://greenspace-backend-9irj.onrender.com/plants",
+      );
       if (apiResponse.status === 200) {
         setPlantData(apiResponse.data);
       } else {
@@ -77,7 +63,20 @@ const MyGarden = () => {
       toast.error("Api calling Failed");
     }
   };
-  console.log(typeFilter);
+
+  const getTypes = async () => {
+    try {
+      let apiResponse = await axios.get("https://greenspace-backend-9irj.onrender.com/types");
+      if (apiResponse.status === 200) {
+        setPlantTypes(apiResponse.data)
+      }else{
+        toast.error("type api failed");
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("type api failed");
+    }
+  };
 
   return (
     <main className="relative z-10  bg-fixed  bg-[url('https://static.vecteezy.com/system/resources/previews/059/840/101/non_2x/room-with-a-lush-potted-plant-free-photo.jpeg')] bg-cover bg-no-repeat bg-center">
@@ -101,60 +100,53 @@ const MyGarden = () => {
           </div>
 
           <div className="flex flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
-            <div className="relative flex-1 md:w-64">
+            <div className="relative flex-1 md:w-100">
               <input
                 type="search"
                 name="search"
                 id="searchBar"
                 placeholder="Search plants..."
-                className="w-full px-4 py-3 text-sm bg-white/85 border border-white rounded-xl backdrop-blur-md text-[#004e0b] placeholder:text-[#004e0b]/60 font-medium shadow-md outline-none focus:bg-white focus:ring-2 focus:ring-[#0a5800] transition-all"
+                className="w-full ps-4 pe-10 py-3 text-sm bg-white/75 border-2 border-white rounded-xl font-['Comic_Relief',serif] backdrop-blur-sm text-[#002e06] placeholder:text-[#003f08] font-medium shadow-md outline-none focus:bg-white focus:ring-2 focus:ring-[#0a5800] transition-all"
                 onChange={(e) =>
                   setSearchInput(e.target.value.toLocaleLowerCase())
                 }
                 value={searchInput}
               />
-            </div>
 
-            <Button
-              variant="contained"
-              disableElevation
-              sx={{
-                px: { xs: 2, sm: 3 },
-                py: 1.3,
-                minWidth: 0,
-                borderRadius: 3,
-                bgcolor: "rgba(21, 128, 61, 0.4)",
-                backdropFilter: "blur(8px)",
-                color: "white",
-                border: "1px solid rgba(134, 239, 172, 0.35)",
-                fontWeight: 700,
-                display: "flex",
-                alignItems: "center",
-                gap: { xs: 0, sm: 1 },
-              }}
-              className="buttonClickRubber"
-            >
-              <span className="hidden sm:inline">Search</span>
-              <CiSearch size={20} />
-            </Button>
+              <FiSearch
+                size={20}
+                className=" absolute top-1/2 -translate-y-1/2 right-0 -translate-x-4 text-[#002e06]"
+              />
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 mb-8 ">
-          {plantTypes?.map((eachButton, index) => (
-            <Button
-              variant="contained"
-              key={index}
-              sx={ eachButton.text !== typeFilter ? filterStyles.normal : filterStyles.active}
-              className="buttonClickRubber"
-              value={eachButton.text}
-              onClick={(e) => setTypeFilter(e.target.value)}
-            >
-              {eachButton.name}
-            </Button>
-          ))}
-        </div>
+          <div className=" flex flex-nowrap overflow-x-auto items-center gap-2 mb-7 py-2 px-2 border-x-3 border-x-[#01c501]  [&::-webkit-scrollbar]:hidden rounded-full">
+            {plantTypes?.map((eachButton, index) => (
+              <Button
+                variant="contained"
+                key={index}
+                sx={{
+                  ...(eachButton.text === typeFilter
+                    ? filterStyles.active
+                    : filterStyles.normal),
+                  px: 2.5,
+                  py: 0.9,
+                  borderRadius: 10,
+                  textTransform: "capitalize",
+                  fontWeight: 800,
+                  flexShrink: 0,
+                }}
+                className="buttonClickRubber whitespace-nowrap"
+                value={eachButton.text}
+                onClick={(e) => setTypeFilter(e.target.value)}
+              >
+                {eachButton.name}
+              </Button>
+            ))}
+          </div>
 
+          
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9 justify-items-center mx-[clamp(0px,3vw,32px)]">
           {filterResult.length !== 0 ? (
             filterResult.map((eachPlant, index) => (

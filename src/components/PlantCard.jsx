@@ -8,7 +8,7 @@ const PlantCard = ({ plantData, getData }) => {
   return (
     <article className="w-full max-w-xs rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col group transition-all duration-300 ease-in-out hover:shadow-[0_12px_35px_rgba(0,0,0,0.6)] hover:bg-white/85 hover:-translate-y-1">
       <div className="h-52 p-1.5">
-        <div className="relative w-full h-full bg-linear-to-b from-[#003507]/20 to-[#003507]/40 overflow-hidden rounded-[20px] border border-white/60">
+        <div className="relative w-full h-full bg-linear-to-b from-[#003507]/20 to-[#003507]/40 overflow-hidden rounded-[20px] border border-[#003f00]/30">
           <img
             src={plantData.image}
             alt={plantData.plantName}

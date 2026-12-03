@@ -16,7 +16,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 const PlantForm = () => {
-  const plantTypes = ["indoor", "outdoor", "succulents", "flowering"];
+  const [plantTypes,setPlantTypes] = useState([])
 
   const { id } = useParams();
   const navigation = useNavigate();
@@ -26,6 +26,8 @@ const PlantForm = () => {
       getData();
     }
   }, []);
+
+  useEffect(()=>{getTypes()},[])
 
   const [newPlant, setNewPlant] = useState({
     plantName: "",
@@ -57,13 +59,28 @@ const PlantForm = () => {
     }
   };
 
+    const getTypes = async () => {
+    try {
+      let apiResponse = await axios.get("https://greenspace-backend-9irj.onrender.com/types");
+      if (apiResponse.status === 200) {
+        setPlantTypes(apiResponse.data)
+      }else{
+        toast.error("type api failed");
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("type api failed");
+    }
+  };
+
+
   const onEditClick = async () => {
     try {
       if (
         newPlant.plantName === "" ||
         newPlant.type === "" ||
         newPlant.price === "" ||
-        String(newPlant.price).startsWith(0) ||
+        newPlant.price>0 ||
         newPlant.description === "" ||
         newPlant.image === ""
       ) {
@@ -183,9 +200,9 @@ const PlantForm = () => {
             onChange={(e) => setNewPlant({ ...newPlant, type: e.target.value})}
             value={newPlant.type}
           >
-            {plantTypes?.map((each, index) => (
-              <MenuItem value={each} key={index}>
-                {each}
+            {plantTypes?.filter((each)=>each.text!=="").map((each, index) => (
+              <MenuItem value={each.text} key={index}>
+                {each.name}
               </MenuItem>
             ))}
           </Select>
