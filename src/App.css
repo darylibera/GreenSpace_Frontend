@@ -14,6 +14,16 @@
                            inset-shadow-[0_1px_1px_rgba(255,255,255,0.4)] 
 }
 
+.navLinkFav{
+  @apply p-1.5 sm:p-2 rounded-full text-sm sm:text-lg   
+                           border
+                           hover:bg-red-200
+                           transition-all duration-300 ease-out;
+}
+.navLinkFav.active{
+  @apply text-red-600 bg-red-200
+}
+
 .aboutCard {
   @apply relative overflow-hidden bg-linear-to-b from-emerald-950/90 via-green-950/95 to-black/95  border border-[rgb(60,80,24)] rounded-4xl p-8 text-center shadow-[0_5px_20px_rgba(0,0,0,0.5)] flex flex-col items-center gap-4 hover:-translate-y-2 hover:border-[gold]/60 hover:shadow-[0_20px_50px_rgba(255,217,0,0.15)] transition-all duration-500;
 }

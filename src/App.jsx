@@ -8,6 +8,7 @@ import EditPlant from "./pages/EditPlant";
 import Plantinfo from "./pages/PlantInfo";
 import About from "./pages/About";
 import { ToastContainer, Zoom } from "react-toastify";
+import Favourite from "./pages/Favourite";
 
 const App = () => {
   return (
@@ -21,6 +22,7 @@ const App = () => {
         <Route path="/:id/edit" element={<EditPlant />} />
         <Route path="/:id/plant" element={<Plantinfo />} />
         <Route path="/about" element={<About />} />
+        <Route path="/favourite" element={<Favourite />} />
       </Routes>
       <Footer />
       <ToastContainer

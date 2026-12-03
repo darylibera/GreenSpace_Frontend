@@ -37,6 +37,7 @@ const PlantForm = () => {
     price: "",
     description: "",
     image: "",
+    favourite: false,
   });
 
   const getData = async () => {

@@ -1,10 +1,36 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { FiEdit2, FiTrash2 } from "react-icons/fi";
+import { FiEdit2 } from "react-icons/fi";
 import { Button } from "@mui/material";
 import DeletePlant from "./DeletePlant";
+import { FaHeart } from "react-icons/fa";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 const PlantCard = ({ plantData, getData }) => {
+
+  
+  const onFavClick = async(id,fav)=>{
+    try {
+      let apiFav = await axios.patch(`https://greenspace-backend-9irj.onrender.com/plants/${id}`, {favourite:!fav})
+      if (apiFav.status===200) {
+        if (apiFav.data.favourite) {
+          toast.success("Addded to Favourites")
+          getData()
+        }else{
+          toast.success("removed from Favourites")
+          getData()
+        }
+      }else{
+        toast.error("Api calling failed")
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("Couldn't add to favourites")
+    }
+  }
+
+
   return (
     <article className="w-full max-w-xs rounded-3xl bg-white/75 backdrop-blur-xl border border-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.35)] overflow-hidden flex flex-col group transition-all duration-300 ease-in-out hover:shadow-[0_12px_35px_rgba(0,0,0,0.6)] hover:bg-white/85 hover:-translate-y-1">
       <div className="h-52 p-1.5">
@@ -18,8 +44,29 @@ const PlantCard = ({ plantData, getData }) => {
           <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#003507]/85 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-wider border border-[#4ade80]/40">
             {plantData.type}
           </span>
-
-         
+          <Button
+            variant="outlined"
+            sx={{
+              position: "absolute",
+              top: 12,
+              right: 12,
+              minWidth: 0,
+              p: 1,
+              borderRadius: "50%",
+              bgcolor: plantData.favourite
+                ? "rgba(254, 226, 226, 0.95)"
+                : "rgba(255, 255, 255, 0.85)",
+              backdropFilter: "blur(8px)",
+              border: plantData.favourite
+                ? "1px solid rgba(220, 38, 38, 0.4)"
+                : "1px solid rgba(0, 53, 7, 0.25)",
+              color: plantData.favourite ? "#dc2626" : "#003507",
+              transition: "all 0.2s ease",
+            }}
+            onClick={()=>onFavClick(plantData.id, plantData.favourite)}
+          >
+            <FaHeart size={20} />
+          </Button>
         </div>
       </div>
 
