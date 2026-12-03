@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { NavLink, useParams } from "react-router-dom";
-import { FaHeart } from "react-icons/fa";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import { IoLeafSharp } from "react-icons/io5";
 import { toast } from "react-toastify";
@@ -35,13 +34,7 @@ const Plantinfo = () => {
       <div className="fixed inset-0 bg-linear-to-br from-[#000000c5] to-[#00000065] -z-10" />
 
       <article className="max-w-5xl w-full bg-linear-to-br from-[#022c07]/75 via-black/65 to-green-950/75 backdrop-blur-xl border border-white/45 rounded-3xl p-4 sm:p-6 md:p-8 shadow-[0_10px_40px_rgba(0,0,0,0.65)] flex flex-col md:flex-row gap-8">
-        <div className="w-full md:w-1/2 relative rounded-2xl overflow-hidden border border-white/25 bg-[radial-gradient(circle_at_center,rgba(121,214,126,0.3),rgba(0,0,0,0.55))] flex items-center justify-center aspect-square group">
-          <button
-            type="button"
-            className="absolute top-4 right-4 p-3 rounded-full bg-white/85 backdrop-blur-md border border-white text-[#206e00] hover:text-rose-600 hover:bg-white hover:scale-105 transition-all shadow-lg z-10 cursor-pointer"
-          >
-            <FaHeart size={18} />
-          </button>
+        <div className="w-full md:w-1/2 relative rounded-2xl overflow-hidden border border-white/25 bg-[radial-gradient(circle_at_center,rgba(121,214,126,0.3),rgba(0,0,0,0.55))] flex items-center justify-center aspect-square group">          
 
           <img
             src={singlePlant.image}

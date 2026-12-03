@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
-import { FaHeart } from "react-icons/fa";
 import { Button } from "@mui/material";
 import DeletePlant from "./DeletePlant";
 
@@ -20,13 +19,7 @@ const PlantCard = ({ plantData, getData }) => {
             {plantData.type}
           </span>
 
-          <button
-            type="button"
-            aria-label="Favorite plant"
-            className="absolute top-3 right-3 p-2 rounded-full bg-white/85 backdrop-blur-md border border-white text-[#003507] hover:text-rose-600 hover:bg-white hover:scale-105 transition-all shadow-sm cursor-pointer"
-          >
-            <FaHeart size={15} />
-          </button>
+         
         </div>
       </div>
 
