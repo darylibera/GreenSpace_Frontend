@@ -1,11 +1,45 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import { FiHeart } from "react-icons/fi";
 import { IoLeafSharp } from "react-icons/io5";
 import { FaLeaf } from "react-icons/fa6";
+import { toast } from "react-toastify";
+import axios from "axios";
 
 const Home = () => {
+  const [count, setCount] = useState({
+    plants: 0,
+    types: 0,
+  });
+
+  useEffect(() => {
+    getData();
+  }, []);
+
+
+  const getData = async () => {
+    try {
+      let apiPlants = await axios.get(
+        "https://greenspace-backend-9irj.onrender.com/plants",
+      );
+      let apiTypes = await axios.get(
+        "https://greenspace-backend-9irj.onrender.com/types",
+      );
+      if (apiPlants.status === 200 && apiTypes.status === 200) {
+        setCount({
+          plants: Math.floor(apiPlants.data.length/10)*10,
+          types: Math.floor(apiTypes.data.length/10)*10,
+        });
+      } else {
+        toast.error("Api Calling Failed");
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("Api Calling Failed");
+    }
+  };
+
   return (
     <main className="relative flex flex-col w-full  bg-[url('https://static.vecteezy.com/system/resources/previews/054/358/025/non_2x/enchanting-forest-reflection-in-glass-sphere-free-photo.jpg')] bg-cover bg-no-repeat bg-center ">
       <div className=" bg-linear-to-br from-black/80 to-[#00000080] pt-19">
@@ -81,11 +115,11 @@ const Home = () => {
         </section>
 
         <div className="w-full flex justify-center pb-5 md:pb-10 px-4">
-          <div className="flex items-center justify-between w-full max-w-3xl bg-white/65 backdrop-blur-sm border border-white/60 rounded-3xl p-2 md:p-4 shadow-xl text-[#0a3a16]">
+          <div className="flex items-center justify-between w-full max-w-3xl bg-white/78 backdrop-blur-sm border border-white/60 rounded-3xl p-2 md:p-4 shadow-xl text-[#0a3a16]">
             <div className="flex flex-col items-center justify-center w-1/3 border-r border-[#0a3a16]/50">
               <div className="flex items-center gap-2 mb-1">
                 <IoLeafSharp className="text-xl text-[#004e0b]" />
-                <span className="font-bold text-xl sm:text-2xl">50+</span>
+                <span className="font-bold text-xl sm:text-2xl">{count.plants}+</span>
               </div>
               <span className="text-xs sm:text-sm font-medium text-[#1a3c22]/80">
                 Plants
@@ -102,7 +136,7 @@ const Home = () => {
             </div>
             <div className="flex flex-col items-center justify-center w-1/3">
               <div className="flex items-center gap-2 mb-1">
-                <span className="font-bold text-xl  sm:text-2xl">4+</span>
+                <span className="font-bold text-xl  sm:text-2xl">{count.types}+</span>
               </div>
               <span className="text-xs sm:text-sm font-medium text-[#1a3c22]/80">
                 Categories

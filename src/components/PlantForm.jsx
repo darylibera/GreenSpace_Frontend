@@ -16,7 +16,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 const PlantForm = () => {
-  const [plantTypes,setPlantTypes] = useState([])
+  const [plantTypes, setPlantTypes] = useState([]);
 
   const { id } = useParams();
   const navigation = useNavigate();
@@ -27,7 +27,9 @@ const PlantForm = () => {
     }
   }, []);
 
-  useEffect(()=>{getTypes()},[])
+  useEffect(() => {
+    getTypes();
+  }, []);
 
   const [newPlant, setNewPlant] = useState({
     plantName: "",
@@ -39,9 +41,10 @@ const PlantForm = () => {
 
   const getData = async () => {
     try {
-      let apiResponse = await axios.get(`https://greenspace-backend-9irj.onrender.com/plants/${id}`);
+      let apiResponse = await axios.get(
+        `https://greenspace-backend-9irj.onrender.com/plants/${id}`,
+      );
       if (apiResponse.status === 200) {
-        console.log(apiResponse.data);
         setNewPlant({
           ...newPlant,
           plantName: apiResponse.data.plantName,
@@ -49,7 +52,7 @@ const PlantForm = () => {
           price: apiResponse.data.price,
           description: apiResponse.data.description,
           image: apiResponse.data.image,
-        });        
+        });
       } else {
         toast.error("Api Calling Failed");
       }
@@ -59,12 +62,14 @@ const PlantForm = () => {
     }
   };
 
-    const getTypes = async () => {
+  const getTypes = async () => {
     try {
-      let apiResponse = await axios.get("https://greenspace-backend-9irj.onrender.com/types");
+      let apiResponse = await axios.get(
+        "https://greenspace-backend-9irj.onrender.com/types",
+      );
       if (apiResponse.status === 200) {
-        setPlantTypes(apiResponse.data)
-      }else{
+        setPlantTypes(apiResponse.data);
+      } else {
         toast.error("type api failed");
       }
     } catch (error) {
@@ -73,18 +78,18 @@ const PlantForm = () => {
     }
   };
 
-
   const onEditClick = async () => {
     try {
       if (
         newPlant.plantName === "" ||
         newPlant.type === "" ||
         newPlant.price === "" ||
-        Number(newPlant.price) <= 0 ||
         newPlant.description === "" ||
         newPlant.image === ""
       ) {
         toast.warning("Fill All Fields");
+      } else if (Number(newPlant.price) <= 0) {
+        toast.warning("Price must be greater than 0");
       } else {
         let apiResponse = await axios.put(
           `https://greenspace-backend-9irj.onrender.com/plants/${id}`,
@@ -107,11 +112,12 @@ const PlantForm = () => {
         newPlant.plantName === "" ||
         newPlant.type === "" ||
         newPlant.price === "" ||
-        Number(newPlant.price) <= 0 ||
         newPlant.description === "" ||
         newPlant.image === ""
       ) {
-        toast.warning("fill All Fields");
+        toast.warning("Fill All Fields");
+      } else if (Number(newPlant.price) <= 0) {
+        toast.warning("Price must be greater than 0");
       } else {
         let apiResponse = await axios.post(
           "https://greenspace-backend-9irj.onrender.com/plants",
@@ -197,14 +203,16 @@ const PlantForm = () => {
             id="plantType"
             label="type"
             size="small"
-            onChange={(e) => setNewPlant({ ...newPlant, type: e.target.value})}
+            onChange={(e) => setNewPlant({ ...newPlant, type: e.target.value })}
             value={newPlant.type}
           >
-            {plantTypes?.filter((each)=>each.text!=="").map((each, index) => (
-              <MenuItem value={each.text} key={index}>
-                {each.name}
-              </MenuItem>
-            ))}
+            {plantTypes
+              ?.filter((each) => each.text !== "")
+              .map((each, index) => (
+                <MenuItem value={each.text} key={index}>
+                  {each.name}
+                </MenuItem>
+              ))}
           </Select>
         </FormControl>
       </div>
@@ -222,7 +230,7 @@ const PlantForm = () => {
       <TextareaAutosize
         aria-label="Description"
         minRows={3}
-        maxRows={3}
+        maxRows={5}
         placeholder="Description"
         className="w-full border border-white rounded-xl p-3 outline-none focus:border-[#4ade80] hover:border-white/70  placeholder-white/80 focus:placeholder-[#4ade80] text-white"
         onChange={(e) =>

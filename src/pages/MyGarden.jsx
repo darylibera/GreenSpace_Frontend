@@ -163,13 +163,16 @@ const MyGarden = () => {
               </h3>
 
               {searchInput.trim() || typeFilter ? (
-                <p className="text-white/70 text-sm sm:text-base font-medium max-w-md line-clamp-2">
-                  Your garden is looking a little empty. Couldn't find your
-                  request{" "}
+                <div className="text-white/70 text-sm sm:text-base font-medium max-w-md line-clamp-2">
+                  {searchInput===""?  <p>
+                    This category is looking a little empty. Add some plants to
+                    bring it to life!
+                  </p> : <p>No plants matched your search. Try checking another
+                  category!</p> }
                   <span className="text-green-500">
                     {searchInput || typeFilter}
                   </span>
-                </p>
+                </div>
               ) : (
                 <div className="">
                   <p className="text-white/70 text-sm sm:text-base font-medium max-w-md line-clamp-2 mb-5">
